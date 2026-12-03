@@ -1796,3 +1796,15 @@ describe('the final week: the last order to arrive ends the game decided, not "S
     expect(tickState('DISTRIBUTOR')).toBe('Still deciding');
   });
 });
+
+describe('the lowest-cost card on the console', () => {
+  it('names the role with the lowest cost so far, by seat name, with no amount', () => {
+    renderRunning(hostView({ cost_leaders: ['DISTRIBUTOR'] }));
+    expect(bodyText()).toContain(`Lowest cost so far: Distributor (${NAMES.DISTRIBUTOR})`);
+  });
+
+  it('is absent before the first week closes', () => {
+    renderRunning(hostView({ cost_leaders: null }));
+    expect(bodyText()).not.toMatch(/lowest cost/i);
+  });
+});

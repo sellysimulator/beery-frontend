@@ -415,7 +415,11 @@ iframe and handler could break. `envSurface.test.ts` pins them. `main.tsx` reloa
     **The seams.** `Board3D` is registered in `GameRoomPlaying`'s `BOARD_VIEWS` only via
     `lazy()` (a static import puts three.js in the entry chunk); `BoardViewToggle` is a sibling
     of `<Board>`, never a prop, and `BoardViewProps` does not grow for 3D. A new `PlayerView`
-    field must be mapped in `buildSceneModel` as well as `Board2D`. `roleSets.ts` is the only
+    field must be mapped in `buildSceneModel` as well as `Board2D`, unless it only feeds a
+    `DecisionPanel` card, which the 3D panels mount too: `cost_leaders` (the "Lowest cost so
+    far" card, `components/game/CostLeaderCard.tsx`, wording in `utils/costLeader.ts`, also on
+    the host console from `host_state.cost_leaders`) is one, with no scene fixture. Names only,
+    never amounts, no emoji; host setting `visibility.show_cost_leader`, on by default. `roleSets.ts` is the only
     place the scene branches on role, and its labels are imported from `RoleBanner.tsx` /
     `roleCopy.ts`, never retyped. A visibility gate omits the fixture from the `SceneModel`
     (asserted on the fixture list), never `visible={false}`. The 2D panels are mounted once and

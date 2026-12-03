@@ -69,6 +69,7 @@ export const VISIBILITY_COPY: {
     | 'show_all_inventories'
     | 'show_supply_line_prominently'
     | 'show_leaderboard_during_game'
+    | 'show_cost_leader'
     | 'show_running_cost_to_players'
     | 'show_neighbour_inventory'
   label: string
@@ -95,6 +96,12 @@ export const VISIBILITY_COPY: {
     name: 'show_leaderboard_during_game',
     label: 'Show a live leaderboard',
     explanation: 'Competitive, but it can distort behaviour.',
+  },
+  {
+    name: 'show_cost_leader',
+    label: 'Show who has the lowest cost',
+    explanation:
+      'Players see which role has the lowest cost so far, by name only, never the amounts. You see it either way.',
   },
   {
     name: 'show_running_cost_to_players',

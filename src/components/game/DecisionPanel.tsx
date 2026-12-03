@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react'
 import { ROLE_ORDER, type PlayerView } from '../../types/game'
 import { ROLE_LABEL } from '../lobby/roleCopy'
+import { CostLeaderCard } from './CostLeaderCard'
 import { formatMoney } from './SettlementRecap'
 import SupplyLine from './SupplyLine'
 
@@ -223,6 +224,9 @@ export function DecisionPanel({ view }: DecisionPanelProps): ReactElement {
           </ul>
         </div>
       ) : null}
+
+      {/* Who has the lowest cost so far: names only, on by default. */}
+      <CostLeaderCard leaders={view.cost_leaders} me={view.role} />
 
       {view.leaderboard ? (
         <div className="flex flex-col gap-1 rounded-lg border border-border bg-surface-raised px-4 py-3">

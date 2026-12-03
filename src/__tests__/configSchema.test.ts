@@ -57,6 +57,7 @@ function visibilityDefaults(over: Partial<VisibilityConfig> = {}): VisibilityCon
     show_supply_line_prominently: true,
     show_running_cost_to_players: true,
     show_leaderboard_during_game: false,
+    show_cost_leader: true,
     max_order_quantity: null,
     ...over,
   };

@@ -173,6 +173,11 @@ const BODY: ManualPageSpec[] = [
           <li>
             <em>Show a live leaderboard</em> — competitive, but it can distort behaviour.
           </li>
+          <li>
+            <em>Show who has the lowest cost</em> — on by default. Players see which role has
+            the lowest cost so far, by name only, never the amounts. You see it on your console
+            either way.
+          </li>
         </ul>
         <ManualCallout title="Tip">
           Run the classic settings first, debrief, then re-run with demand shared. The contrast

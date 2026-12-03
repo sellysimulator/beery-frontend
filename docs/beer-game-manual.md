@@ -53,6 +53,7 @@ Or set everything yourself:
 - *Show all inventories* — full transparency across the chain.
 - *Highlight the supply line* — keep this on for beginners. It reminds players what they've already ordered but not yet received. Turn it off to make the game considerably harder.
 - *Show a live leaderboard* — competitive, but it can distort behaviour.
+- *Show who has the lowest cost* — on by default. Players see which role has the lowest cost so far, by name only, never the amounts. You see it on your console either way.
 - *Show running cost to players* — players see their own accumulated cost.
 - *Show neighbour inventory* — reveal the immediate neighbours' stock and backlog.
 
@@ -154,6 +155,8 @@ Then wait. The host is configuring the game. You'll see who else has joined. You
 **Incoming order** — how much your customer wants from you this week.
 
 **Your costs** — this week's holding and backlog cost, your order cost (charged when the week closes, so until then it reads "not yet charged"), and your running total. There is no single "week cost": the two are charged at different moments.
+
+**Lowest cost so far** — which role has spent the least up to the last closed week, or "You have the lowest cost so far" when it's you. Names only, never the amounts; a tie names every role tied. It appears after the first week closes, unless the host turned it off.
 
 ## Each week
 
