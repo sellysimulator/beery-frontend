@@ -148,6 +148,7 @@ function baseConfig(over: Partial<GameConfig> = {}): GameConfig {
       show_supply_line_prominently: true,
       show_running_cost_to_players: true,
       show_leaderboard_during_game: false,
+      show_cost_leader: true,
       max_order_quantity: null,
     },
     bot: { theta: 0.25, alpha: 0.3, beta: 0.25, target_stock_multiplier: 3.0 },

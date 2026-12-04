@@ -191,6 +191,7 @@ export function buildConfigFormSchema(limits: Limits) {
         show_supply_line_prominently: z.boolean(),
         show_running_cost_to_players: z.boolean(),
         show_leaderboard_during_game: z.boolean(),
+        show_cost_leader: z.boolean(),
         max_order_quantity: cap,
       }),
       bot: z.object({

@@ -199,6 +199,7 @@ function visibilityDefaults(over: Partial<VisibilityConfig> = {}): VisibilityCon
     show_supply_line_prominently: true,
     show_running_cost_to_players: true,
     show_leaderboard_during_game: false,
+    show_cost_leader: true,
     max_order_quantity: null,
     ...over,
   };
@@ -440,6 +441,7 @@ const WORDS: Record<string, RegExp> = {
   show_supply_line_prominently: /supply line/i,
   show_running_cost_to_players: /running cost/i,
   show_leaderboard_during_game: /leaderboard/i,
+  show_cost_leader: /lowest cost/i,
   max_order_quantity: /max(imum)? order/i,
   beta: /supply line|already shipped/i,
   theta: /(theta|smooth)/i,
@@ -1178,6 +1180,22 @@ describe('keyboard operation', () => {
     if (saveCount() === 0) await user.keyboard('{Enter}');
 
     await waitFor(() => expect(saveCount()).toBeGreaterThan(0), { timeout: 700 });
+  });
+
+  it('turns off "Show who has the lowest cost", whose label carries no emoji', async () => {
+    const user = await mountPanel();
+    clearWire();
+
+    const toggle = field('visibility.show_cost_leader');
+    expect(accessibleName(toggle)).toMatch(/^Show who has the lowest cost/);
+    expect(accessibleName(toggle)).not.toMatch(/\p{Extended_Pictographic}/u);
+    toggle.focus();
+    await user.keyboard(' ');
+    if (saveCount() === 0) await user.keyboard('{Enter}');
+
+    await waitForSave();
+    const visibility = lastSavedConfig().visibility as Record<string, unknown>;
+    expect(visibility.show_cost_leader).toBe(false);
   });
 });
 

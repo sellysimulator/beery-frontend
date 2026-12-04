@@ -134,6 +134,7 @@ function gameConfig(): GameConfig {
       show_supply_line_prominently: true,
       show_running_cost_to_players: true,
       show_leaderboard_during_game: false,
+      show_cost_leader: true,
       max_order_quantity: null,
     },
     bot: { theta: 0.36, alpha: 0.26, beta: 0.34, target_stock_multiplier: 1 },
@@ -696,6 +697,19 @@ describe('each conditional block renders only when its flag is set', () => {
       }),
     );
     expect(bodyText()).toMatch(/811\.50/);
+  });
+
+  it('the lowest-cost card: names the role, never an amount, and hides on null', () => {
+    const off = freshRender(viewFor('WHOLESALER', { cost_leaders: null }));
+    expect(bodyText()).not.toMatch(/lowest cost/i);
+    off.unmount();
+
+    const other = freshRender(viewFor('WHOLESALER', { cost_leaders: ['RETAILER'] }));
+    expect(bodyText()).toMatch(/Lowest cost so far: Retailer/);
+    other.unmount();
+
+    freshRender(viewFor('WHOLESALER', { cost_leaders: ['WHOLESALER'] }));
+    expect(bodyText()).toMatch(/You have the lowest cost so far/);
   });
 
   it('6/6 the true customer demand series: only when it is sent', () => {

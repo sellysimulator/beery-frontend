@@ -9,6 +9,7 @@ import DemandCurve from '../components/host/DemandCurve'
 import HostControls from '../components/host/HostControls'
 import PresentationMode from '../components/host/PresentationMode'
 import RoleCard from '../components/host/RoleCard'
+import { CostLeaderCard } from '../components/game/CostLeaderCard'
 import { type SubmissionEntry } from '../components/host/SubmissionTracker'
 import WaitingNotice from '../components/lobby/WaitingNotice'
 import { ROLE_LABEL } from '../components/lobby/roleCopy'
@@ -145,6 +146,8 @@ export function HostConsole(): ReactElement {
                 {formatMoney(hostState.currency_symbol, hostState.chain_total_cost)}
               </span>
             </p>
+            {/* Sent to the host whatever `show_cost_leader` says. */}
+            <CostLeaderCard leaders={hostState.cost_leaders} me={null} />
           </div>
 
           {/* Every host control is GONE at FINISHED, not disabled: there is

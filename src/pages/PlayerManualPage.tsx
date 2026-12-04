@@ -153,6 +153,12 @@ const BODY: ManualPageSpec[] = [
           (charged when the week closes, so until then it reads "not yet charged"), and your
           running total.
         </li>
+        <li>
+          <strong>Lowest cost so far</strong> — which role has spent the least up to the last
+          closed week, or "You have the lowest cost so far" when it's you. Names only, never the
+          amounts; a tie names every role tied. It appears after the first week closes, unless the
+          host turned it off.
+        </li>
       </ul>
     ),
   },

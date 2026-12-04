@@ -76,6 +76,8 @@ export interface VisibilityConfig {
   show_supply_line_prominently: boolean
   show_running_cost_to_players: boolean
   show_leaderboard_during_game: boolean
+  /** Players see which role has the lowest cost so far (`cost_leaders`). */
+  show_cost_leader: boolean
   /** `null` (or `0` as typed) means "no per-game cap"; the global ceiling still applies. */
   max_order_quantity: number | null
 }
@@ -396,6 +398,12 @@ export interface PlayerView {
   neighbours?: Partial<Record<Role, NeighbourView>>
   chain?: Record<Role, NeighbourView>
   leaderboard?: LeaderboardEntry[]
+  /**
+   * The roles tied for the lowest cost so far (last closed week, chain
+   * order); `null` before the first week closes or when the host turned
+   * `show_cost_leader` off. Optional: an older backend does not send it.
+   */
+  cost_leaders?: Role[] | null
 }
 
 /** One role's entry in `host_view().roles`. */
@@ -451,6 +459,8 @@ export interface HostView {
    * backend, so every reader treats it as optional.
    */
   order_history?: Record<Role, number[]>
+  /** As in `PlayerView`, sent whatever `show_cost_leader` says. */
+  cost_leaders?: Role[] | null
 }
 
 /* ─── REST: rooms ─── */
