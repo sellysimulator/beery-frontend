@@ -7,6 +7,9 @@
  */
 import type { Role } from '../types/game'
 
+/** The card's footnote: what "lowest cost" is measured on. */
+export const COST_LEADER_BASIS = 'Lowest cost is based on total cost since the start of the game.'
+
 /** "A", "A and B", "A, B and C". */
 export function joinNames(names: string[]): string {
   if (names.length <= 1) return names[0] ?? ''

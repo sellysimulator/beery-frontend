@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 import { useGameStore } from '../../store/gameStore'
 import type { Role } from '../../types/game'
-import { costLeaderMessage, roleWithName } from '../../utils/costLeader'
+import { COST_LEADER_BASIS, costLeaderMessage, roleWithName } from '../../utils/costLeader'
 import { ROLE_LABEL } from '../lobby/roleCopy'
 
 interface CostLeaderCardProps {
@@ -35,8 +35,8 @@ export function CostLeaderCard({ leaders, me }: CostLeaderCardProps): ReactEleme
         leading ? 'border-success bg-success-soft' : 'border-border bg-surface-raised'
       }`}
     >
-      <h3 className="text-sm uppercase tracking-wide text-ink-muted">Lowest cost so far</h3>
       <p className={`text-base ${leading ? 'font-semibold' : ''}`}>{message}</p>
+      <p className="text-xs text-ink-muted">{COST_LEADER_BASIS}</p>
     </div>
   )
 }

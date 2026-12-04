@@ -502,7 +502,7 @@ The screen is the role banner on top, the recap and the decision panel side by s
 
 Neighbour inventories, the whole chain, the leaderboard and the true customer demand series each appear only when their visibility flag is on (§6.5).
 
-**Lowest cost so far.** A card from `cost_leaders`, each role named with its seat's display name when it has one: "You have the lowest cost so far" for the only leader, "You are tied for the lowest cost with Factory (Luis)" on a shared lead, otherwise "Lowest cost so far: Wholesaler (Ana)" or "Retailer (Ana) and Factory (Luis) are tied for the lowest cost". Never an amount, never an emoji; no card when `cost_leaders` is `null`. The 3D panels reuse the same decision panel, so they show it too.
+**Lowest cost so far.** A card from `cost_leaders`, each role named with its seat's display name when it has one: "You have the lowest cost so far" for the only leader, "You are tied for the lowest cost with Factory (Luis)" on a shared lead, otherwise "Lowest cost so far: Wholesaler (Ana)" or "Retailer (Ana) and Factory (Luis) are tied for the lowest cost". The message is the card's only line of text, with no heading; below it a footnote reads "Lowest cost is based on total cost since the start of the game." Never an amount, never an emoji; no card when `cost_leaders` is `null`. The 3D panels reuse the same decision panel, so they show it too.
 
 ### 9.2 The decision itself — "what you can do"
 

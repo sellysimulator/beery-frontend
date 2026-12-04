@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { CostLeaderCard } from '../components/game/CostLeaderCard';
 import { useGameStore } from '../store/gameStore';
 import type { Participant, Role } from '../types/game';
-import { costLeaderMessage, joinNames, roleWithName } from '../utils/costLeader';
+import { COST_LEADER_BASIS, costLeaderMessage, joinNames, roleWithName } from '../utils/costLeader';
 
 /**
  * The lowest-cost card (spec §6.5, §8.6). The server decides which roles
@@ -72,6 +72,14 @@ describe('CostLeaderCard', () => {
     expect(card).toHaveTextContent('Retailer (Ana) and Factory (Robo) are tied for the lowest cost');
     expect(card.textContent).not.toMatch(/\p{Extended_Pictographic}/u);
     expect(card.textContent).not.toMatch(/\d/);
+  });
+
+  it('has no heading, and explains the basis below the message', () => {
+    render(<CostLeaderCard leaders={['RETAILER']} me="RETAILER" />);
+    const card = screen.getByRole('status', { name: 'Lowest cost so far' });
+    expect(card.querySelector('h3')).toBeNull();
+    expect(card.firstElementChild).toHaveTextContent('You have the lowest cost so far');
+    expect(card.lastElementChild).toHaveTextContent(COST_LEADER_BASIS);
   });
 
   it('renders nothing when the server sent no leader', () => {
