@@ -416,11 +416,12 @@ iframe and handler could break. `envSurface.test.ts` pins them. `main.tsx` reloa
     `lazy()` (a static import puts three.js in the entry chunk); `BoardViewToggle` is a sibling
     of `<Board>`, never a prop, and `BoardViewProps` does not grow for 3D. A new `PlayerView`
     field must be mapped in `buildSceneModel` as well as `Board2D`, unless it only feeds a
-    `DecisionPanel` card, which the 3D panels mount too: `cost_leaders` (the "Lowest cost so
-    far" card, `components/game/CostLeaderCard.tsx`, wording in `utils/costLeader.ts`, also on
+    `DecisionPanel` card, which the 3D panels mount too: `cost_leaders` (the "Lowest cost"
+    card, `components/game/CostLeaderCard.tsx`, wording in `utils/costLeader.ts`, also on
     the host console from `host_state.cost_leaders`) is one, with no scene fixture. No heading: the
-    message, then the `COST_LEADER_BASIS` footnote ("based on total cost since the start of the
-    game"). Names only, never amounts, no emoji; host setting `visibility.show_cost_leader`, on by default. `roleSets.ts` is the only
+    message ("You have the lowest cost", "Wholesaler (Ana) has the lowest cost", never "lead"),
+    then for players the `COST_LEADER_REMINDER` footnote (keep backlog low, don't over-order) and
+    for the host the `COST_LEADER_BASIS` one ("based on total cost since the start of the game"). Names only, never amounts, no emoji; host setting `visibility.show_cost_leader`, on by default. `roleSets.ts` is the only
     place the scene branches on role, and its labels are imported from `RoleBanner.tsx` /
     `roleCopy.ts`, never retyped. A visibility gate omits the fixture from the `SceneModel`
     (asserted on the fixture list), never `visible={false}`. The 2D panels are mounted once and
@@ -503,6 +504,11 @@ Don't reintroduce a host check, an expiry warning or "only the host can export" 
 `GuestClaimPrompt` must not sell an account as the way to keep exporting.
 
 ### Results are shown only by `public_id` (D22)
+
+**Highlights (spec §9.8, D25).** `components/results/ResultsHighlights.tsx` renders the server's
+`highlights` (lowest cost, lowest peak backlog, calmest orders; roles only, every tie) as three
+identical cards, only when `revealed` (the page and `MatchDetail` gate it), `data-print="omit"`.
+Never a winner, rank, amount, emoji or success colour; it compares nothing itself.
 
 The one results URL is `/results/:publicId` (`utils/resultsPath.ts`), and `ResultsPage` renders
 only what `GET /games/id/{public_id}/results` answers: never the live store's `game_finished`

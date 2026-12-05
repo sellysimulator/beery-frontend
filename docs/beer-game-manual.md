@@ -93,7 +93,7 @@ Use **presentation mode** if you're projecting for a room. It shows the chain, t
 
 The results screen is the lesson. Show it on the shared screen and walk through it:
 
-1. **Total cost per role and for the chain.** Ask who they think did worst, before revealing it: on your screen the costs start hidden behind **Reveal**.
+1. **Total cost per role and for the chain.** Ask who they think did worst, before revealing it: on your screen the costs start hidden behind **Reveal**. Revealing also shows the **Highlights**: who had the lowest total cost, the lowest peak backlog and the calmest orders. Use them to make the point that cost alone does not decide who played best.
 2. **The big chart** — true customer demand plotted against all four order streams. *Clear selection*, then switch the roles on one at a time, Retailer first, to bring the chain in stage by stage. Customer demand barely moves. The Retailer's orders swing. The Wholesaler's swing more. The Factory's are wild. That's the bullwhip effect, and they produced it themselves.
 3. **The bullwhip ratio** per role — how much each stage amplified the variation.
 4. Ask each player what they were thinking when they placed their largest order. Almost always, the answer is some version of *"I'd ordered more but nothing was arriving, so I ordered again."* That's supply-line underweighting, and it's the real finding.
@@ -156,7 +156,7 @@ Then wait. The host is configuring the game. You'll see who else has joined. You
 
 **Your costs** — this week's holding and backlog cost, your order cost (charged when the week closes, so until then it reads "not yet charged"), and your running total. There is no single "week cost": the two are charged at different moments.
 
-**Lowest cost so far** — which role has spent the least up to the last closed week, or "You have the lowest cost so far" when it's you. Names only, never the amounts; a tie names every role tied. It appears after the first week closes, unless the host turned it off.
+**Lowest cost** — which role has spent the least up to the last closed week, or "You have the lowest cost" when it's you. Below it, a reminder that cost is not the only aim: keep your backlog low and don't order much more than your demand requires. Names only, never the amounts; a tie names every role tied. It appears after the first week closes, unless the host turned it off.
 
 ## Each week
 

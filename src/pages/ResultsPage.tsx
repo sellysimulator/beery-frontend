@@ -9,6 +9,7 @@ import CostSummary, { formatMoney } from '../components/results/CostSummary'
 import DebriefNotes from '../components/results/DebriefNotes'
 import ExportControls from '../components/results/ExportControls'
 import GuestClaimPrompt from '../components/results/GuestClaimPrompt'
+import ResultsHighlights from '../components/results/ResultsHighlights'
 import RoleStatsTable from '../components/results/RoleStatsTable'
 import {
   resultsViewFromResponse,
@@ -295,6 +296,9 @@ export function ResultsPage(): ReactElement {
           />
           <ChainCostBar view={view} revealed={revealed} />
         </section>
+
+        {/* Only once the costs are revealed: it would answer "who did worst?". */}
+        {revealed ? <ResultsHighlights view={view} /> : null}
 
         <section
           data-print="keep"

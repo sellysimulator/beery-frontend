@@ -284,7 +284,9 @@ const BODY: ManualPageSpec[] = [
         <ol className="flex list-decimal flex-col gap-2 pl-6">
           <li>
             <strong>Total cost per role and for the chain.</strong> Ask who they think did worst,
-            before revealing it.
+            before revealing it. Revealing also shows the <em>Highlights</em>: who had the lowest
+            total cost, the lowest peak backlog and the calmest orders. Use them to make the point
+            that cost alone does not decide who played best.
           </li>
           <li>
             <strong>The big chart</strong> — true customer demand plotted against all four order
