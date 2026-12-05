@@ -154,10 +154,11 @@ const BODY: ManualPageSpec[] = [
           running total.
         </li>
         <li>
-          <strong>Lowest cost so far</strong> — which role has spent the least up to the last
-          closed week, or "You have the lowest cost so far" when it's you. Names only, never the
-          amounts; a tie names every role tied. It appears after the first week closes, unless the
-          host turned it off.
+          <strong>Lowest cost</strong> — which role has spent the least up to the last closed
+          week, or "You have the lowest cost" when it's you. Names only, never the amounts; a tie
+          names every role tied. Below it, a reminder that cost is not the only aim: keep your
+          backlog low and don't order much more than your demand requires. It appears after the
+          first week closes, unless the host turned it off.
         </li>
       </ul>
     ),

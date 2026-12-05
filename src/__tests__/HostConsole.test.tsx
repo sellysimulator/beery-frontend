@@ -1800,7 +1800,7 @@ describe('the final week: the last order to arrive ends the game decided, not "S
 describe('the lowest-cost card on the console', () => {
   it('names the role with the lowest cost so far, by seat name, with no amount', () => {
     renderRunning(hostView({ cost_leaders: ['DISTRIBUTOR'] }));
-    expect(bodyText()).toContain(`Lowest cost so far: Distributor (${NAMES.DISTRIBUTOR})`);
+    expect(bodyText()).toContain(`Distributor (${NAMES.DISTRIBUTOR}) has the lowest cost`);
   });
 
   it('is absent before the first week closes', () => {
