@@ -1,5 +1,6 @@
 import type { MouseEvent, ReactElement } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import HistoryTableHead from './HistoryTableHead'
 import Tooltip from '../shared/Tooltip'
 import { NULL_RATIO_EXPLANATION } from '../results/RoleStatsTable'
 import { ROLE_LABEL } from '../lobby/roleCopy'
@@ -111,34 +112,7 @@ export function MatchHistoryTable({
       <div className="overflow-x-auto" aria-busy={loading}>
         <table className="w-full text-left text-sm">
           <caption className="sr-only">Games you have finished, newest first</caption>
-          <thead>
-            <tr className="bg-surface-sunken">
-              <th scope="col" className="px-3 py-2">
-                Date
-              </th>
-              <th scope="col" className="px-3 py-2">
-                Room
-              </th>
-              <th scope="col" className="px-3 py-2">
-                Role
-              </th>
-              <th scope="col" className="px-3 py-2">
-                Weeks
-              </th>
-              <th scope="col" className="px-3 py-2">
-                Your cost
-              </th>
-              <th scope="col" className="px-3 py-2">
-                Bullwhip
-              </th>
-              <th scope="col" className="px-3 py-2">
-                Chain total
-              </th>
-              <th scope="col" className="px-3 py-2">
-                Preset
-              </th>
-            </tr>
-          </thead>
+          <HistoryTableHead columns={['Date', 'Room', 'Role', 'Weeks', 'Your cost', 'Bullwhip', 'Chain total', 'Preset']} />
           <tbody>
             {matches.map((match) => (
               <MatchRow key={match.public_id} match={match} />
