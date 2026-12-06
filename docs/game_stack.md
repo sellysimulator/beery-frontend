@@ -1578,6 +1578,16 @@ FIREBASE_SERVICE_ACCOUNT_JSON=
 - A 3D model's bytes never change under the same name: `/3dmodels/**` is cached as immutable, so a
   changed model gets a new file name.
 - `.gitignore` ignores every dotenv file except `.env.example`.
+- react-doctor scans clean in every frontend: `npx react-doctor@0.9.23 . --no-telemetry`.
+  `--no-telemetry` keeps scan results off the score API, the share link and Sentry; the Socket.dev
+  dependency check stays on and sends only package names and versions. `doctor.config.json` is
+  the same in every game: `no-high-complexity-react-function`, `no-giant-component`,
+  `prefer-dynamic-import` (pages load eagerly; a lazy chunk fails to load after a deploy
+  mid-session), `js-set-map-lookups`, `js-index-maps` and `auth-token-in-web-storage` (the
+  game session token, not a credential) are off, and `only-export-components` is off for
+  `src/pages/**` (the `route` export). Anything else is fixed, or suppressed on its line with
+  `// react-doctor-disable-next-line react-doctor/<rule> -- <reason>`. The react-doctor comment
+  must sit directly above the code: an `eslint-disable-next-line` between them hides it.
 
 ### Tests **[HARD-WON]**
 
