@@ -13,7 +13,7 @@ import { CostLeaderCard } from '../components/game/CostLeaderCard'
 import { type SubmissionEntry } from '../components/host/SubmissionTracker'
 import WaitingNotice from '../components/lobby/WaitingNotice'
 import { ROLE_LABEL } from '../components/lobby/roleCopy'
-import { formatMoney } from '../components/game/SettlementRecap'
+import { formatMoney } from '../components/game/formatMoney'
 import { ROLE_ORDER, type Participant, type Role, type RoleToAlias } from '../types/game'
 
 /** The person in a seat: `participants`, matched through `roleToAlias`. */

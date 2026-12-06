@@ -34,8 +34,8 @@
  */
 import { ROLE_ORDER, type PlayerView, type Role } from '../../../../types/game'
 import { ROLE_LABEL } from '../../../lobby/roleCopy'
-import { DEMAND_SOURCE_LABEL, RECEIPT_LABEL } from '../../RoleBanner'
-import { formatMoney } from '../../SettlementRecap'
+import { formatMoney } from '../../formatMoney'
+import { DEMAND_SOURCE_LABEL, RECEIPT_LABEL } from '../../roleLabels'
 import type { BoardViewProps } from '../Board2D'
 import { ROLE_SETS, type RoleSet } from './roleSets'
 import { ARCHITECTURE_HEX, QUANTITY_HEX, TEXT_HEX } from './scenePalette'

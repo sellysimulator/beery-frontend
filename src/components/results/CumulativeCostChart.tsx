@@ -6,7 +6,7 @@ import ChartBox from '../charts/ChartBox'
 import Legend, { type LegendItem } from '../charts/Legend'
 import { roleStyle } from '../charts/chartTheme'
 import { ROLE_LABEL } from '../lobby/roleCopy'
-import { formatMoney } from './CostSummary'
+import { formatMoney } from './formatMoney'
 import { buildCumulativeCostConfig } from './resultsChartsConfig'
 
 export interface CumulativeCostChartProps {

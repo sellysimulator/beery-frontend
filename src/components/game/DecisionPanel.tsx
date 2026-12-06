@@ -2,7 +2,7 @@ import type { ReactElement } from 'react'
 import { ROLE_ORDER, type PlayerView } from '../../types/game'
 import { ROLE_LABEL } from '../lobby/roleCopy'
 import { CostLeaderCard } from './CostLeaderCard'
-import { formatMoney } from './SettlementRecap'
+import { formatMoney } from './formatMoney'
 import SupplyLine from './SupplyLine'
 
 /** The warning mark that rides with every backlog figure. */

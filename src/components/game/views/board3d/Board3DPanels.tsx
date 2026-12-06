@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactElement, type RefObject } from 'react'
+import { useEffect, useEffectEvent, useRef, type ReactElement, type RefObject } from 'react'
 import useMediaQuery from '../../../shared/useMediaQuery'
 import DecisionForm from '../../DecisionForm'
 import DecisionPanel from '../../DecisionPanel'
@@ -7,6 +7,7 @@ import OwnHistoryChart from '../../OwnHistoryChart'
 import SettlementRecap from '../../SettlementRecap'
 import WaitingForOthers from '../../WaitingForOthers'
 import type { BoardViewProps } from '../Board2D'
+import { PANEL_TITLE } from './panelTitle'
 import { PHONE_QUERY } from './phoneQuery'
 
 /** The three interact targets that open a DOM panel. */
@@ -26,18 +27,6 @@ export interface Board3DPanelsProps extends BoardViewProps {
    * `<canvas>` itself, which is `aria-hidden`.
    */
   canvasRef: RefObject<HTMLElement | null>
-}
-
-/**
- * Each panel's heading. Exported because the HUD's Open button names the panel
- * it opens by this same title — one copy, so the button and the
- * heading it opens onto cannot disagree.
- */
-// eslint-disable-next-line react-refresh/only-export-components
-export const PANEL_TITLE: Record<Board3DPanelId, string> = {
-  'order-desk': 'The order desk',
-  'ledger-wall': 'The ledger wall',
-  'team-board': 'The team board',
 }
 
 /**
@@ -151,15 +140,19 @@ export function Board3DPanels({
 
   const phone = useMediaQuery(PHONE_QUERY)
 
+  // `onClose` is read when Escape is pressed, so a new callback from the parent
+  // does not re-subscribe the listener; only a change of top panel does.
+  const closePanel = useEffectEvent((panel: Board3DPanelId) => onClose(panel))
+
   useEffect(() => {
     if (topPanel === null) return
     const handleKeyDown = (event: KeyboardEvent): void => {
       if (event.key !== 'Escape') return
-      onClose(topPanel)
+      closePanel(topPanel)
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [topPanel, onClose])
+  }, [topPanel])
 
   useEffect(() => {
     // Only on a *change* of which panel is on top. Re-focusing on every render

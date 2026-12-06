@@ -2,7 +2,7 @@ import type { ReactElement } from 'react'
 import type { Role } from '../../types/game'
 import type { ResultsView } from '../charts/chartSetup'
 import { ROLE_LABEL } from '../lobby/roleCopy'
-import { formatMoney } from './CostSummary'
+import { formatMoney } from './formatMoney'
 
 export interface ChainCostBarProps {
   view: ResultsView
