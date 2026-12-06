@@ -209,6 +209,7 @@ export function ResultsPage(): ReactElement {
    */
   const [outcome, setOutcome] = useState<FetchOutcome | null>(null)
 
+  // react-doctor-disable-next-line react-doctor/no-set-state-after-await-in-effect -- every setOutcome after an await is behind `!cancelled`, which the cleanup sets
   useEffect(() => {
     if (publicId === '') return
 

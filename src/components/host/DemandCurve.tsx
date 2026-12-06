@@ -74,6 +74,7 @@ function DemandTable({
           const week = index + 1
           const current = week === currentWeek
           return (
+            // react-doctor-disable-next-line react-doctor/no-array-index-as-key -- the week number is the row's identity; the series never reorders or filters
             <tr key={week} data-week={week} data-current={current ? 'true' : 'false'}>
               <th scope="row">{week}</th>
               <td>{value}</td>

@@ -48,6 +48,7 @@ export function JoinQrOverlay({ roomCode, inviteUrl, onClose }: JoinQrOverlayPro
       onClick={onClose}
       data-testid="join-qr-backdrop"
     >
+      {/* react-doctor-disable-next-line react-doctor/prefer-html-dialog -- a native <dialog> moves this to the top layer with UA backdrop and styles; the effect above already handles focus and Escape */}
       <div
         role="dialog"
         aria-modal="true"

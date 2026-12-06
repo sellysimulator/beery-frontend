@@ -95,6 +95,7 @@ export function useConfigPreview(draft: object | null): ConfigPreviewState {
   const [settled, setSettled] = useState<Settled | null>(null)
   const remembered = key === null ? undefined : answers.get(key)
 
+  // react-doctor-disable-next-line react-doctor/effect-needs-cleanup -- the cleanup sets `cancelled` and clears `timer`, which always holds the latest timeout; a cancelled run schedules no retry
   useEffect(() => {
     if (key === null || answers.has(key)) return
     const draftKey = key
