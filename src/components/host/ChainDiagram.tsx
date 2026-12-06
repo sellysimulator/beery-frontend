@@ -171,7 +171,7 @@ export function ChainDiagram({ roles, presenting = false }: ChainDiagramProps): 
                     }`}
                   >
                     <span
-                      className="block h-full rounded-full bg-inventory transition-all duration-500"
+                      className="block h-full rounded-full bg-inventory transition-[width] duration-500"
                       style={{ width: barWidth(view.inventory, peak) }}
                     />
                   </span>
@@ -198,7 +198,7 @@ export function ChainDiagram({ roles, presenting = false }: ChainDiagramProps): 
                   }`}
                 >
                   <span
-                    className="block h-full rounded-full bg-backlog transition-all duration-500"
+                    className="block h-full rounded-full bg-backlog transition-[width] duration-500"
                     style={{ width: barWidth(view.backlog, peak) }}
                   />
                 </span>

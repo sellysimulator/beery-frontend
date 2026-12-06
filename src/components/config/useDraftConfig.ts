@@ -68,6 +68,10 @@ function isConfigPreview(value: unknown): value is ConfigPreview & { config: Gam
   )
 }
 
+/** Where every hook's request chain starts. A settled promise never changes, so
+ *  one shared instance is safe and saves building a new one on every render. */
+const SETTLED: Promise<void> = Promise.resolve()
+
 export function useDraftConfig(): DraftConfigApi {
   const [draft, setDraft] = useState<GameConfig | null>(null)
   const [serverError, setServerError] = useState<ServerFieldError | null>(null)
@@ -81,7 +85,7 @@ export function useDraftConfig(): DraftConfigApi {
   const latest = useRef<GameConfig | null>(null)
   const pending = useRef<ConfigPatch | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const chain = useRef<Promise<void>>(Promise.resolve())
+  const chain = useRef<Promise<void>>(SETTLED)
   const mounted = useRef(true)
 
   useEffect(() => {

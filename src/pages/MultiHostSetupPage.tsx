@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactElement } from 'react'
+import { useEffect, useRef, useState, type ReactElement } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { errorMessage } from '../api/http'
 import { createRoomBatch, listPresets } from '../api/rooms'
@@ -56,8 +56,9 @@ export function MultiHostSetupPage(): ReactElement {
   const limits = contextValue?.limits ?? null
 
   const [presetsError, setPresetsError] = useState('')
-  // The preset the draft started from, sent as the batch's `preset`.
-  const [basePreset, setBasePreset] = useState<string | null>(null)
+  // The preset the draft started from, sent as the batch's `preset`. A ref: it is
+  // read only by Create, never drawn, so setting it need not re-render the page.
+  const basePreset = useRef<string | null>(null)
   // Null until the host types: the field shows the server's minimum till then.
   const [countText, setCountText] = useState<string | null>(null)
   const [displayName, setName] = useState(() => getDisplayName() ?? '')
@@ -74,7 +75,7 @@ export function MultiHostSetupPage(): ReactElement {
           setPresetsError('The server sent no preset to start from.')
           return
         }
-        setBasePreset(preset.name)
+        basePreset.current = preset.name
         reset({ ...preset.config, preset_name: preset.name })
       })
       .catch((err: unknown) => {
@@ -86,7 +87,7 @@ export function MultiHostSetupPage(): ReactElement {
   }, [reset])
 
   function applyPreset(patch: ConfigPatch): void {
-    if (typeof patch.preset_name === 'string') setBasePreset(patch.preset_name)
+    if (typeof patch.preset_name === 'string') basePreset.current = patch.preset_name
     handleApplyPreset(patch)
   }
 
@@ -124,7 +125,7 @@ export function MultiHostSetupPage(): ReactElement {
     try {
       const { rooms } = await createRoomBatch({
         count,
-        preset: basePreset,
+        preset: basePreset.current,
         config: draft,
         host_display_name: displayName.trim() || 'Host',
       })

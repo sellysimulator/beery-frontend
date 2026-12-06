@@ -165,7 +165,11 @@ export function HomePage(): ReactElement {
                 </span>
                 <button
                   type="button"
-                  onClick={() => void logout().then(() => navigate('/'))}
+                  onClick={() =>
+                    void logout()
+                      .then(() => navigate('/'))
+                      .catch((err) => console.error('Sign-out failed', err))
+                  }
                   className="text-ink-muted hover:text-brand"
                 >
                   Sign out

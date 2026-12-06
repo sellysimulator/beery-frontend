@@ -17,9 +17,10 @@ export interface PausedOverlayProps {
  */
 export function PausedOverlay({ reason }: PausedOverlayProps): ReactElement {
   return (
+    // `alert`, not `status`: a pause stops the player mid-week, so it is
+    // announced at once (alert is assertive by itself), and a status must stay polite.
     <div
-      role="status"
-      aria-live="assertive"
+      role="alert"
       className="fixed inset-0 z-40 flex items-center justify-center bg-ink/40 px-6"
     >
       <div className="flex max-w-md flex-col gap-3 rounded-lg border border-border-strong bg-surface-raised px-6 py-6 text-center">
