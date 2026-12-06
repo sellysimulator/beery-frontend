@@ -132,6 +132,18 @@ export interface ResultsView {
   finished_at?: string
   /** The game's permanent id: its results URL and its export (D22). */
   public_id?: string
+  /** URL path only; absent from a record served before it existed. */
+  highlights?: ResultsHighlights
+}
+
+/**
+ * The results screen's highlights (spec §9.8): for each measure, every role
+ * tied for the best figure, in `ROLE_ORDER`. The server picks them.
+ */
+export interface ResultsHighlights {
+  lowest_cost: Role[]
+  lowest_peak_backlog: Role[]
+  calmest_orders: Role[]
 }
 
 /* ─── The persisted payload, and its normaliser ─── */
@@ -176,6 +188,8 @@ export interface ResultsResponse {
   demand_variance: number
   per_role: RoleResult[]
   preset_name: string | null
+  /** Optional: a backend that predates it sends none. */
+  highlights?: ResultsHighlights
 }
 
 /**
@@ -226,6 +240,7 @@ export function resultsViewFromResponse(payload: ResultsResponse): ResultsView {
     started_at: payload.started_at,
     finished_at: payload.finished_at,
     public_id: payload.public_id,
+    highlights: payload.highlights,
   }
 }
 

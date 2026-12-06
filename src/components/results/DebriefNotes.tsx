@@ -27,7 +27,8 @@ export function DebriefNotes({ roomCode }: DebriefNotesProps): ReactElement | nu
       <ol className="mt-3 flex list-decimal flex-col gap-3 pl-5 text-sm text-ink-muted">
         <li>
           <strong className="text-ink">Total cost per role and for the chain.</strong> Ask
-          who they think did worst, before revealing it.
+          who they think did worst, before revealing it. Revealing also shows the highlights:
+          use them to make the point that cost alone does not decide who played best.
         </li>
         <li>
           <strong className="text-ink">The big chart</strong> — true customer demand

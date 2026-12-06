@@ -12,6 +12,7 @@ import BullwhipChart from '../results/BullwhipChart'
 import CumulativeCostChart from '../results/CumulativeCostChart'
 import NetInventoryChart from '../results/NetInventoryChart'
 import ChainCostBar from '../results/ChainCostBar'
+import ResultsHighlights from '../results/ResultsHighlights'
 import RoleStatsTable from '../results/RoleStatsTable'
 import LoadingSpinner from '../shared/LoadingSpinner'
 
@@ -152,6 +153,8 @@ export function MatchDetail({ publicId }: MatchDetailProps): ReactElement {
         />
         <ChainCostBar view={view} revealed={revealed} />
       </section>
+
+      {revealed ? <ResultsHighlights view={view} /> : null}
 
       <section aria-label="True customer demand against every order stream">
         <BullwhipChart view={view} />

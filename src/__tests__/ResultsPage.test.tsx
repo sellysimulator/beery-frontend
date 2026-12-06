@@ -319,6 +319,11 @@ function resultsResponse(over: Record<string, unknown> = {}) {
     demand_variance: DEMAND_VARIANCE,
     per_role: ROLE_ORDER.map((role) => roleResult(role)),
     preset_name: 'Classic MIT',
+    highlights: {
+      lowest_cost: ['RETAILER'],
+      lowest_peak_backlog: ['RETAILER'],
+      calmest_orders: ['RETAILER'],
+    },
     ...over,
   };
 }
@@ -847,6 +852,16 @@ describe('Reveal defaults to hidden exactly for the host tab', () => {
     await renderReady();
 
     expect(costsAreVisible()).toBe(true);
+  });
+
+  it('shows the highlights only once the costs are revealed', async () => {
+    const user = userEvent.setup();
+    asHostTab();
+    await renderReady();
+
+    expect(document.getElementById('results-highlights')).toBeNull();
+    await user.click(control(/reveal/i, 'Reveal'));
+    expect(document.getElementById('results-highlights')).not.toBeNull();
   });
 
   it('shows the costs to a host of some other room', async () => {

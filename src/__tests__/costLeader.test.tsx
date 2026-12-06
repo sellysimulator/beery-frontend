@@ -3,7 +3,13 @@ import { render, screen } from '@testing-library/react';
 import { CostLeaderCard } from '../components/game/CostLeaderCard';
 import { useGameStore } from '../store/gameStore';
 import type { Participant, Role } from '../types/game';
-import { COST_LEADER_BASIS, costLeaderMessage, joinNames, roleWithName } from '../utils/costLeader';
+import {
+  COST_LEADER_BASIS,
+  COST_LEADER_REMINDER,
+  costLeaderMessage,
+  joinNames,
+  roleWithName,
+} from '../utils/costLeader';
 
 /**
  * The lowest-cost card (spec §6.5, §8.6). The server decides which roles
@@ -20,23 +26,23 @@ const nameOf = (role: Role) => NAMES[role];
 
 describe('costLeaderMessage', () => {
   it('tells the only leader they have the lowest cost', () => {
-    expect(costLeaderMessage(['RETAILER'], nameOf, 'RETAILER')).toBe('You have the lowest cost so far');
+    expect(costLeaderMessage(['RETAILER'], nameOf, 'RETAILER')).toBe('You have the lowest cost');
   });
 
   it('tells a tied leader who shares it', () => {
     expect(costLeaderMessage(['RETAILER', 'FACTORY'], nameOf, 'RETAILER')).toBe(
-      'You are tied for the lowest cost with Factory (Eva)',
+      'You and Factory (Eva) have the lowest cost',
     );
     expect(costLeaderMessage(['RETAILER', 'WHOLESALER', 'FACTORY'], nameOf, 'WHOLESALER')).toBe(
-      'You are tied for the lowest cost with Retailer (Ana) and Factory (Eva)',
+      'You, Retailer (Ana) and Factory (Eva) have the lowest cost',
     );
   });
 
   it('names the leader to everyone else, and to the host', () => {
-    expect(costLeaderMessage(['WHOLESALER'], nameOf, 'RETAILER')).toBe('Lowest cost so far: Wholesaler (Luis)');
-    expect(costLeaderMessage(['DISTRIBUTOR'], nameOf, null)).toBe('Lowest cost so far: Distributor');
+    expect(costLeaderMessage(['WHOLESALER'], nameOf, 'RETAILER')).toBe('Wholesaler (Luis) has the lowest cost');
+    expect(costLeaderMessage(['DISTRIBUTOR'], nameOf, null)).toBe('Distributor has the lowest cost');
     expect(costLeaderMessage(['RETAILER', 'FACTORY'], nameOf, 'WHOLESALER')).toBe(
-      'Retailer (Ana) and Factory (Eva) are tied for the lowest cost',
+      'Retailer (Ana) and Factory (Eva) have the lowest cost',
     );
   });
 
@@ -51,6 +57,13 @@ describe('costLeaderMessage', () => {
     expect(roleWithName('Factory', 'Eva')).toBe('Factory (Eva)');
     expect(roleWithName('Factory', '  ')).toBe('Factory');
     expect(roleWithName('Factory', null)).toBe('Factory');
+  });
+
+  it('marks a bot, never naming the role twice', () => {
+    expect(roleWithName('Factory', 'Factory (bot)', true)).toBe('Factory (bot)');
+    expect(roleWithName('Factory', 'Factory', true)).toBe('Factory (bot)');
+    expect(roleWithName('Retailer', 'Ana', true)).toBe('Retailer (Ana, bot)');
+    expect(roleWithName('Factory', 'Factory', false)).toBe('Factory');
   });
 });
 
@@ -68,18 +81,26 @@ describe('CostLeaderCard', () => {
 
   it('names a seat by role and display name, a bot by its name', () => {
     render(<CostLeaderCard leaders={['RETAILER', 'FACTORY']} me={null} />);
-    const card = screen.getByRole('status', { name: 'Lowest cost so far' });
-    expect(card).toHaveTextContent('Retailer (Ana) and Factory (Robo) are tied for the lowest cost');
+    const card = screen.getByRole('status', { name: 'Lowest cost' });
+    expect(card).toHaveTextContent('Retailer (Ana) and Factory (Robo, bot) have the lowest cost');
     expect(card.textContent).not.toMatch(/\p{Extended_Pictographic}/u);
     expect(card.textContent).not.toMatch(/\d/);
   });
 
-  it('has no heading, and explains the basis below the message', () => {
+  it('has no heading, and reminds a player that cost is not the only aim', () => {
     render(<CostLeaderCard leaders={['RETAILER']} me="RETAILER" />);
-    const card = screen.getByRole('status', { name: 'Lowest cost so far' });
+    const card = screen.getByRole('status', { name: 'Lowest cost' });
     expect(card.querySelector('h3')).toBeNull();
-    expect(card.firstElementChild).toHaveTextContent('You have the lowest cost so far');
+    expect(card.firstElementChild).toHaveTextContent('You have the lowest cost');
+    expect(card.lastElementChild).toHaveTextContent(COST_LEADER_REMINDER);
+    expect(card.textContent).not.toMatch(/lead/i);
+  });
+
+  it('gives the host, who places no orders, the basis instead', () => {
+    render(<CostLeaderCard leaders={['RETAILER']} me={null} />);
+    const card = screen.getByRole('status', { name: 'Lowest cost' });
     expect(card.lastElementChild).toHaveTextContent(COST_LEADER_BASIS);
+    expect(card.textContent).not.toContain(COST_LEADER_REMINDER);
   });
 
   it('renders nothing when the server sent no leader', () => {

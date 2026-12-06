@@ -705,11 +705,11 @@ describe('each conditional block renders only when its flag is set', () => {
     off.unmount();
 
     const other = freshRender(viewFor('WHOLESALER', { cost_leaders: ['RETAILER'] }));
-    expect(bodyText()).toMatch(/Lowest cost so far: Retailer/);
+    expect(bodyText()).toMatch(/Retailer has the lowest cost/);
     other.unmount();
 
     freshRender(viewFor('WHOLESALER', { cost_leaders: ['WHOLESALER'] }));
-    expect(bodyText()).toMatch(/You have the lowest cost so far/);
+    expect(bodyText()).toMatch(/You have the lowest cost/);
   });
 
   it('6/6 the true customer demand series: only when it is sent', () => {
