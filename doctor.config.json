@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "react-doctor/no-high-complexity-react-function": "off",
+    "react-doctor/no-giant-component": "off",
+    "react-doctor/prefer-dynamic-import": "off",
+    "react-doctor/js-set-map-lookups": "off",
+    "react-doctor/js-index-maps": "off",
+    "react-doctor/auth-token-in-web-storage": "off"
+  },
+  "ignore": {
+    "overrides": [
+      {
+        "files": ["src/pages/**"],
+        "rules": ["react-doctor/only-export-components"]
+      }
+    ]
+  }
+}

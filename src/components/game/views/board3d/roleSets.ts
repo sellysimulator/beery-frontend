@@ -8,8 +8,8 @@
  * verb — dresses one of those four; nothing else in `board3d/` is allowed to
  * ask what role the player is sitting in.
  *
- * **Every label is imported, never re-typed.** `RoleBanner.tsx` owns the chain
- * vocabulary and says why in its own `eslint-disable` comment — *"a second
+ * **Every label is imported, never re-typed.** `roleLabels.ts` owns the chain
+ * vocabulary and says why in its own header comment — *"a second
  * copy of 'who the Distributor buys from' in three files is a copy that
  * drifts"* — and a fourth file is not an improvement on a third. A test
  * asserts these fields **by identity against the source records**, so the day
@@ -23,7 +23,7 @@ import {
   DOWNSTREAM_LABEL,
   RECEIPT_LABEL,
   UPSTREAM_LABEL,
-} from '../../RoleBanner'
+} from '../../roleLabels'
 import { ARCHITECTURE_HEX } from './scenePalette'
 
 /** What the hall's north end is: a road in from a supplier, or the brewhouse

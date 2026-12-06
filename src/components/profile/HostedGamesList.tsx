@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import { Link } from 'react-router-dom'
+import HistoryTableHead from './HistoryTableHead'
 import type { HostedGameSummary } from '../../api/users'
 import { resultsPath } from '../../utils/resultsPath'
 
@@ -57,22 +58,7 @@ export function HostedGamesList({
         <div className="overflow-x-auto" aria-busy={loading}>
           <table className="w-full text-left text-sm">
             <caption className="sr-only">Games you hosted, newest first</caption>
-            <thead>
-              <tr className="bg-surface-sunken">
-                <th scope="col" className="px-3 py-2">
-                  Date
-                </th>
-                <th scope="col" className="px-3 py-2">
-                  Room
-                </th>
-                <th scope="col" className="px-3 py-2">
-                  Seats
-                </th>
-                <th scope="col" className="px-3 py-2">
-                  Finished
-                </th>
-              </tr>
-            </thead>
+            <HistoryTableHead columns={['Date', 'Room', 'Seats', 'Finished']} />
             <tbody>
               {games.map((game) => (
                 <tr key={game.public_id} className="border-t border-border">

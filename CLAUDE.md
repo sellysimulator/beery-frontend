@@ -131,6 +131,20 @@ and on PRs: `setup-node` from `.nvmrc` → `npm ci` → `npx tsc -b` → `npx es
 `npm test` → `npm run build` (with `VITE_*` from repo *variables* and
 `REQUIRE_BACKEND_ENV: '1'`) → `FirebaseExtended/action-hosting-deploy`.
 
+**react-doctor** (not in CI; run by hand, same setup in every Novus game):
+`npx react-doctor@0.9.23 . --no-telemetry` should report no issues. `doctor.config.json` turns
+off `no-high-complexity-react-function` and `no-giant-component` (style metrics; splitting
+components is its own job), `prefer-dynamic-import` (lazy chart chunks risk a chunk-load
+failure after a mid-session deploy, for ~0.1–0.3 s once), `js-set-map-lookups` and
+`js-index-maps` (the collections are tiny and bounded) and `auth-token-in-web-storage` (the
+stored values are the game session token and public alias by design, §7), and
+`only-export-components` for `src/pages/**` only (the `route` export). Elsewhere a component
+file exports only components: constants and helpers live in a sibling `.ts`
+(`game/roleLabels.ts`, `game/formatMoney.ts`, `board3d/hudCopy.ts`, …). A verified false
+positive is suppressed on the line above with a reason:
+`// react-doctor-disable-next-line react-doctor/<rule> -- <why>` (`{/* … */}` inside JSX).
+`--no-respect-inline-disables` lists what the suppressions hide.
+
 ## 5. Configuration that matters
 
 **Env vars** — build-time only, read via `import.meta.env`. A change needs a rebuild.
@@ -422,7 +436,7 @@ iframe and handler could break. `envSurface.test.ts` pins them. `main.tsx` reloa
     message ("You have the lowest cost", "Wholesaler (Ana) has the lowest cost", never "lead"),
     then for players the `COST_LEADER_REMINDER` footnote (keep backlog low, don't over-order) and
     for the host the `COST_LEADER_BASIS` one ("based on total cost since the start of the game"). Names only, never amounts, no emoji; host setting `visibility.show_cost_leader`, on by default. `roleSets.ts` is the only
-    place the scene branches on role, and its labels are imported from `RoleBanner.tsx` /
+    place the scene branches on role, and its labels are imported from `game/roleLabels.ts` /
     `roleCopy.ts`, never retyped. A visibility gate omits the fixture from the `SceneModel`
     (asserted on the fixture list), never `visible={false}`. The 2D panels are mounted once and
     toggled `sr-only`/visible: never render them twice (a duplicate "What you have" landmark).

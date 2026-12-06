@@ -104,7 +104,7 @@ export function BackendWakeUp(): ReactElement {
           <div className="h-1 w-48 overflow-hidden rounded-full bg-surface-sunken">
             <div
               aria-hidden="true"
-              className="h-full rounded-full bg-brand transition-all duration-1000 ease-linear"
+              className="h-full rounded-full bg-brand transition-[width] duration-1000 ease-linear"
               style={{ width: `${Math.min((elapsed / EXPECTED_WAKE_SECONDS) * 100, 95)}%` }}
             />
           </div>

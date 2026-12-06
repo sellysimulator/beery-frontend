@@ -619,6 +619,7 @@ describe('stepCrosshair', () => {
 
 describe('CrosshairGroup and useCrosshairGroup', () => {
   function Probe({ onGroup }: { onGroup: (g: string | null) => void }): ReactElement {
+    // react-doctor-disable-next-line react-doctor/no-prop-callback-in-render -- test probe: reporting what the hook returned during render is the point
     onGroup(useCrosshairGroup())
     return <span />
   }

@@ -1,7 +1,7 @@
 import { useId, useState, type FormEvent, type ReactElement } from 'react'
 import { useGameStore } from '../../store/gameStore'
 import type { PlayerView } from '../../types/game'
-import { UPSTREAM_LABEL } from './RoleBanner'
+import { UPSTREAM_LABEL } from './roleLabels'
 
 export interface DecisionFormProps {
   view: PlayerView

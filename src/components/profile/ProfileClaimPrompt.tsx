@@ -2,6 +2,7 @@ import { useState, type ReactElement } from 'react'
 import http, { errorMessage } from '../../api/http'
 import { useAuth } from '../../auth/AuthContext'
 import { getGuestId } from '../../utils/storage'
+import ClaimOffer from '../shared/ClaimOffer'
 
 interface ClaimResponse {
   claimed: number
@@ -58,30 +59,14 @@ export function ProfileClaimPrompt(): ReactElement | null {
       className="flex flex-col gap-3 rounded-lg border border-border bg-surface-raised px-5 py-4"
     >
       {claimed === null ? (
-        <>
-          <h2 className="text-lg font-semibold">
-            You have played as a guest on this browser.
-          </h2>
-          <p className="text-sm text-ink-muted">
-            Signing in attaches every game this browser played to your account, and they
-            appear here from then on.
-          </p>
-          <div>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void claim()}
-              className="rounded-md bg-brand px-4 py-2 font-semibold text-ink-inverse transition hover:bg-brand-strong disabled:bg-surface-sunken disabled:text-ink-subtle"
-            >
-              {busy ? 'Signing in…' : 'Claim your games with Google'}
-            </button>
-          </div>
-          {error ? (
-            <p role="alert" className="text-sm text-danger">
-              {error}
-            </p>
-          ) : null}
-        </>
+        <ClaimOffer
+          heading="You have played as a guest on this browser."
+          body="Signing in attaches every game this browser played to your account, and they appear here from then on."
+          buttonLabel="Claim your games with Google"
+          busy={busy}
+          error={error}
+          onClaim={() => void claim()}
+        />
       ) : (
         <h2 className="text-lg font-semibold">
           {claimed === 1 ? '1 game is now yours.' : `${claimed} games are now yours.`}

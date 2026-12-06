@@ -115,6 +115,7 @@ function ConfirmDialog({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 px-6">
+      {/* react-doctor-disable-next-line react-doctor/prefer-html-dialog -- a native <dialog> moves this to the top layer with UA backdrop and styles; the effect above already handles focus and Escape */}
       <div
         role="dialog"
         aria-modal="true"

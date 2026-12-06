@@ -70,8 +70,8 @@ export function BullwhipTrend({ matches }: BullwhipTrendProps): ReactElement {
             </tr>
           </thead>
           <tbody>
-            {selection.games.map((game, index) => (
-              <tr key={index}>
+            {selection.games.map((game) => (
+              <tr key={game.public_id}>
                 <td>{game.finished_at.slice(0, 10)}</td>
                 <td>{ROLE_LABEL[game.role]}</td>
                 <td>{game.ratio.toFixed(2)}</td>

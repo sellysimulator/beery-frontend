@@ -55,8 +55,8 @@ import {
   DOWNSTREAM_LABEL,
   RECEIPT_LABEL,
   UPSTREAM_LABEL,
-} from '../components/game/RoleBanner'
-import { formatMoney } from '../components/game/SettlementRecap'
+} from '../components/game/roleLabels'
+import { formatMoney } from '../components/game/formatMoney'
 import type { BoardViewProps } from '../components/game/views/Board2D'
 import BoardViewToggle from '../components/game/views/BoardViewToggle'
 import { resolveBoardView } from '../components/game/views/boardViewChoice'
@@ -97,14 +97,13 @@ import {
   SUPPLY_LANE_X,
   UNITS_PER_CRATE,
 } from '../components/game/views/board3d/sceneLayout'
-import Board3DHud, {
-  interactLabel,
-  PROMPT_COPY,
-  TOUCH_PROMPT_COPY,
-} from '../components/game/views/board3d/Board3DHud'
-import Board3DPanels, { PANEL_TITLE } from '../components/game/views/board3d/Board3DPanels'
+import Board3DHud from '../components/game/views/board3d/Board3DHud'
+import { interactLabel, PROMPT_COPY, TOUCH_PROMPT_COPY } from '../components/game/views/board3d/hudCopy'
+import Board3DPanels from '../components/game/views/board3d/Board3DPanels'
+import { PANEL_TITLE } from '../components/game/views/board3d/panelTitle'
 import { COARSE_POINTER_QUERY } from '../components/game/views/board3d/playerMotion'
-import PhoneHud, { PHONE_PROMPT_COPY, PHONE_WARNING } from '../components/game/views/board3d/PhoneHud'
+import PhoneHud from '../components/game/views/board3d/PhoneHud'
+import { PHONE_PROMPT_COPY, PHONE_WARNING } from '../components/game/views/board3d/phoneHudCopy'
 import { PHONE_QUERY, TOUCH_MAIN_QUERY } from '../components/game/views/board3d/phoneQuery'
 import type { InteractTarget } from '../components/game/views/board3d/sceneModel'
 import ModelAttribution from '../components/game/views/board3d/ModelAttribution'

@@ -2,21 +2,13 @@ import { ChartLine, ClipboardPen, ScrollText, type LucideIcon } from 'lucide-rea
 import { useState, type ReactElement } from 'react'
 import type { Role } from '../../../../types/game'
 import { isPhoneHelpHidden, setPhoneHelpHidden } from '../../../../utils/storage'
-import { PANEL_TITLE, type Board3DPanelId } from './Board3DPanels'
+import type { Board3DPanelId } from './Board3DPanels'
+import { PANEL_TITLE } from './panelTitle'
+import { PHONE_PROMPT_COPY, PHONE_WARNING } from './phoneHudCopy'
 import Joystick from './Joystick'
 import ModelAttribution from './ModelAttribution'
 import type { MovePadProps } from './MovePad'
 import type { InteractTargetId } from './sceneModel'
-
-/** The same sentence in every Novus game. */
-export const PHONE_WARNING = '3D mode may not be very well optimized for phones.'
-
-/** The help card's lines. The same three in every Novus game. */
-export const PHONE_PROMPT_COPY = {
-  move: 'Joystick: walk',
-  look: 'Drag: look around',
-  panels: 'Icons: open everything',
-} as const
 
 /** The icon of each panel, the order desk first: it is the one a week needs. */
 const DOCK: ReadonlyArray<{ id: Board3DPanelId; icon: LucideIcon }> = [

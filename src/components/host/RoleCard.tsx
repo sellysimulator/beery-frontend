@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from 'react'
 import type { HostRoleView, Participant, Role } from '../../types/game'
-import { formatMoney } from '../game/SettlementRecap'
+import { formatMoney } from '../game/formatMoney'
 import { ROLE_LABEL } from '../lobby/roleCopy'
 import { SubstituteBotButton } from './HostControls'
 

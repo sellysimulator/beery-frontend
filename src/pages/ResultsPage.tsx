@@ -5,7 +5,8 @@ import BullwhipChart from '../components/results/BullwhipChart'
 import CumulativeCostChart from '../components/results/CumulativeCostChart'
 import NetInventoryChart from '../components/results/NetInventoryChart'
 import ChainCostBar from '../components/results/ChainCostBar'
-import CostSummary, { formatMoney } from '../components/results/CostSummary'
+import CostSummary from '../components/results/CostSummary'
+import { formatMoney } from '../components/results/formatMoney'
 import DebriefNotes from '../components/results/DebriefNotes'
 import ExportControls from '../components/results/ExportControls'
 import GuestClaimPrompt from '../components/results/GuestClaimPrompt'
@@ -208,6 +209,7 @@ export function ResultsPage(): ReactElement {
    */
   const [outcome, setOutcome] = useState<FetchOutcome | null>(null)
 
+  // react-doctor-disable-next-line react-doctor/no-set-state-after-await-in-effect -- every setOutcome after an await is behind `!cancelled`, which the cleanup sets
   useEffect(() => {
     if (publicId === '') return
 

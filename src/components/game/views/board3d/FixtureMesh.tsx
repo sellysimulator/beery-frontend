@@ -146,9 +146,14 @@ function WallBoard({ fixture }: { fixture: SceneFixture }): ReactElement {
 
   // The board sits *behind* its own text. Every row the model built is at the
   // fixture's centre, so the panel is pushed back along the way it faces, and
-  // the signs stand clear of it instead of inside it.
-  const normal = new THREE.Vector3(Math.sin(fixture.rotationY), 0, Math.cos(fixture.rotationY))
-  const centre = new THREE.Vector3(...toTriple(fixture.position)).addScaledVector(normal, -0.22)
+  // the signs stand clear of it instead of inside it. Keyed on the numbers, not
+  // the model's arrays, so a rebuilt model with the same placement reuses it.
+  const [px, py, pz] = toTriple(fixture.position)
+  const { rotationY } = fixture
+  const centre = useMemo(() => {
+    const normal = new THREE.Vector3(Math.sin(rotationY), 0, Math.cos(rotationY))
+    return new THREE.Vector3(px, py, pz).addScaledVector(normal, -0.22)
+  }, [px, py, pz, rotationY])
 
   return (
     <group position={[centre.x, 0, centre.z]} rotation={[0, fixture.rotationY, 0]}>

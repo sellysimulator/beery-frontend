@@ -15,6 +15,8 @@ import { ROLE_LABEL } from '../lobby/roleCopy'
 
 /** A game with a ratio a log axis can place. */
 export interface TrendGame {
+  /** The game's permanent id: the table row's key. */
+  public_id: string
   finished_at: string
   role: Role
   /** Always a positive number. */
@@ -46,7 +48,9 @@ export function selectTrendGames(matches: readonly MatchSummary[]): BullwhipTren
     const ratio = match.bullwhip_ratio
     if (ratio === null) noRatio += 1
     else if (ratio === 0) zeroRatio += 1
-    else if (ratio > 0) games.push({ finished_at: match.finished_at, role: match.role, ratio })
+    else if (ratio > 0) {
+      games.push({ public_id: match.public_id, finished_at: match.finished_at, role: match.role, ratio })
+    }
   }
   games.sort((a, b) => Date.parse(a.finished_at) - Date.parse(b.finished_at))
   return { games, noRatio, zeroRatio }

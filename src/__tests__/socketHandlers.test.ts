@@ -165,6 +165,7 @@ function emitsOf(event: string): unknown[] {
 
 /** What Socket.IO would actually put on the wire: `undefined` keys vanish. */
 function onTheWire(payload: unknown): Record<string, unknown> {
+  // react-doctor-disable-next-line react-doctor/no-json-parse-stringify-clone -- the JSON round trip is the point: it drops `undefined` keys as the wire does, which structuredClone would keep
   return JSON.parse(JSON.stringify(payload ?? {})) as Record<string, unknown>;
 }
 
